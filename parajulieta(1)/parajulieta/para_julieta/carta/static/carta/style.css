@@ -1,0 +1,70 @@
+:root {
+    --rosa: #f48fb1;
+    --rosa-escuro: #d6578a;
+    --rosa-claro: #ffe3ee;
+    --lavanda: #e6d9ff;
+    --creme: #fff8f3;
+    --texto: #5a3a47;
+}
+body {
+    font-family: "Quicksand", sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 10% 10%, var(--rosa-claro) 0, transparent 35%),
+        radial-gradient(circle at 90% 20%, var(--lavanda) 0, transparent 30%),
+        var(--creme);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+.navbar-carta {
+    background: linear-gradient(90deg, var(--rosa), #f7a9c4);
+    box-shadow: 0 4px 14px rgba(214, 87, 138, .25);
+    border-radius: 0 0 24px 24px;
+}
+.navbar-carta .navbar-brand {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.9rem; color: #fff; font-weight: 700;
+}
+.navbar-carta .nav-link { color: #fff; font-weight: 600; }
+.navbar-carta .navbar-toggler { background: rgba(255,255,255,.7); border: 0; }
+.dropdown-menu { border: 0; border-radius: 18px; box-shadow: 0 8px 24px rgba(214,87,138,.2); padding: .6rem; }
+.dropdown-item { border-radius: 12px; color: var(--texto); }
+.dropdown-item:hover { background: var(--rosa-claro); color: var(--rosa-escuro); }
+
+.titulo { font-family: "Dancing Script", cursive; color: var(--rosa-escuro); font-weight: 700; }
+.coracoes { font-size: 1.6rem; letter-spacing: .5rem; }
+.lead { color: var(--texto); }
+
+/* botões */
+.btn { border-radius: 50rem; font-weight: 600; border: 0; padding-inline: 1.1rem; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(214,87,138,.25); }
+.btn-carta { background: var(--rosa-escuro); color: #fff; }
+.btn-carta:hover { background: #c44577; color: #fff; }
+.btn-ver { background: var(--lavanda); color: #6a4fa3; }
+.btn-editar { background: #ffe9a8; color: #8a6a00; }
+.btn-excluir { background: #ffc9d6; color: #b3203f; }
+.btn-voltar { background: #fff; color: var(--texto); border: 2px solid var(--rosa-claro); }
+.btn-ver:hover, .btn-editar:hover, .btn-excluir:hover, .btn-voltar:hover { color: inherit; }
+
+/* cards do menu */
+.card-menu {
+    background: #fff; border: 2px solid var(--rosa-claro); border-radius: 28px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.card-menu:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--rosa); box-shadow: 0 12px 26px rgba(214,87,138,.25); }
+.card-menu .emoji { font-size: 2.6rem; }
+.card-menu .card-title { color: var(--rosa-escuro); font-weight: 700; }
+
+/* cartões, tabela, formulário */
+.card-fofo { border: 2px solid var(--rosa-claro); border-radius: 28px; background: #fff; box-shadow: 0 8px 24px rgba(214,87,138,.12); padding: .8rem; }
+.tabela-fofa { background: #fff; border-radius: 24px; padding: .8rem 1rem; box-shadow: 0 8px 24px rgba(214,87,138,.12); border: 2px solid var(--rosa-claro); }
+.table { --bs-table-bg: transparent; --bs-table-hover-bg: var(--rosa-claro); margin-bottom: 0; color: var(--texto); }
+.table thead th { color: var(--rosa-escuro); border-bottom: 2px dashed var(--rosa); }
+.form-control, .form-select { border-radius: 16px; border: 2px solid var(--rosa-claro); padding: .6rem .9rem; }
+.form-control:focus, .form-select:focus { border-color: var(--rosa); box-shadow: 0 0 0 .25rem rgba(244,143,177,.25); }
+.form-label { font-weight: 600; color: var(--rosa-escuro); }
+dt { color: var(--rosa-escuro); }
+.alert { border: 0; border-radius: 20px; }
+.alert-success { background: #e2f7e8; color: #2d6a4a; }
+.alert-vazio { background: var(--rosa-claro); color: var(--rosa-escuro); font-weight: 600; }
+.rodape { color: var(--rosa-escuro); font-family: "Dancing Script", cursive; font-size: 1.3rem; }

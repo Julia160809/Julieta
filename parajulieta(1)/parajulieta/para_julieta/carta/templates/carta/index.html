@@ -1,0 +1,20 @@
+{% extends "carta/base.html" %}
+{% block content %}
+<div class="text-center mb-4">
+    <div class="coracoes">💗 ✉️ 💗</div>
+    <h1 class="titulo display-3">Para Julieta</h1>
+    <p class="lead">Site de cartas online: escreva, guarde e envie cartas para quem você ama.</p>
+</div>
+<div class="row g-3">
+    {% for slug, nome, emoji in menu %}
+        <div class="col-sm-6 col-lg-4">
+            <a href="{% url slug|add:'_list' %}" class="card card-menu text-decoration-none h-100">
+                <div class="card-body text-center">
+                    <div class="emoji">{{ emoji }}</div>
+                    <h5 class="card-title mb-0">{{ nome }}</h5>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
