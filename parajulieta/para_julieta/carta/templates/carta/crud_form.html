@@ -1,9 +1,10 @@
 {% extends "carta/base.html" %}
-{% block title %}{% if object.pk %}Editar{% else %}Novo{% endif %} - {{ nome }}{% endblock %}
+{% block title %}{% if object.pk %}Editar{% else %}Escrever{% endif %} - {{ nome }}{% endblock %}
 {% block content %}
-<h1 class="titulo">{% if object.pk %}Editar{% else %}Novo(a){% endif %} {{ nome|lower }}</h1>
+<h1 class="titulo">{{ emoji }} {% if object.pk %}Editar{% else %}Escrever{% endif %} {{ nome|lower }}</h1>
 <form method="POST" class="card card-body card-fofo">
     {% csrf_token %}
+    {{ form.non_field_errors }}
     {% for campo in form %}
         <div class="mb-3">
             <label for="{{ campo.id_for_label }}" class="form-label">{{ campo.label }}</label>
@@ -11,9 +12,8 @@
             {% for erro in campo.errors %}<div class="text-danger small">{{ erro }}</div>{% endfor %}
         </div>
     {% endfor %}
-    {{ form.non_field_errors }}
     <div>
-        <button type="submit" class="btn btn-carta">Salvar</button>
+        <button type="submit" class="btn btn-carta">{% if object.pk %}Salvar{% else %}Enviar 💌{% endif %}</button>
         <a href="{% url slug|add:'_list' %}" class="btn btn-voltar">Cancelar</a>
     </div>
 </form>

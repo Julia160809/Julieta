@@ -5,9 +5,6 @@
 <form method="POST" class="card card-body card-fofo">
     {% csrf_token %}
     <p>Tem certeza que deseja excluir <strong>{{ object }}</strong>?</p>
-    {% if slug == "remetente" or slug == "destinatario" %}
-        <p class="text-danger">Atenção: todas as cartas ligadas a este registro também serão excluídas.</p>
-    {% endif %}
     <div>
         <button type="submit" class="btn btn-excluir">Sim, excluir</button>
         <a href="{% url slug|add:'_list' %}" class="btn btn-voltar">Cancelar</a>

@@ -1,0 +1,15 @@
+{% extends "carta/base.html" %}
+{% block title %}{{ nome }}{% endblock %}
+{% block content %}
+<h1 class="titulo">{{ emoji }} {{ nome }}</h1>
+<div class="papel mb-3">
+    <div class="papel-para">Para: <strong>{{ object.destinatario }}</strong></div>
+    <div class="papel-texto">{{ object.texto_mensagem|linebreaks }}</div>
+    <div class="papel-de">Com carinho, <strong>{{ object.remetente }}</strong></div>
+</div>
+{% if eh_meu %}
+    <a href="{% url slug|add:'_update' pk=object.pk %}" class="btn btn-editar">✏️ Editar</a>
+    <a href="{% url slug|add:'_delete' pk=object.pk %}" class="btn btn-excluir">🗑 Excluir</a>
+{% endif %}
+<a href="{% url slug|add:'_list' %}" class="btn btn-voltar">Voltar</a>
+{% endblock %}

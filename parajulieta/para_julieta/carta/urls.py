@@ -1,3 +1,4 @@
+from django.contrib.auth.views import LogoutView
 from django.urls import path
 
 from . import views
@@ -5,19 +6,14 @@ from . import views
 urlpatterns = [
     path("", views.IndexView.as_view(), name="index"),
 
-    # Remetente
-    path("remetente/", views.RemetenteListView.as_view(), name="remetente_list"),
-    path("remetente/<int:pk>/", views.RemetenteDetailView.as_view(), name="remetente_detail"),
-    path("remetente/novo/", views.RemetenteCreateView.as_view(), name="remetente_create"),
-    path("remetente/<int:pk>/editar/", views.RemetenteUpdateView.as_view(), name="remetente_update"),
-    path("remetente/<int:pk>/excluir/", views.RemetenteDeleteView.as_view(), name="remetente_delete"),
-
-    # Destinatario
-    path("destinatario/", views.DestinatarioListView.as_view(), name="destinatario_list"),
-    path("destinatario/<int:pk>/", views.DestinatarioDetailView.as_view(), name="destinatario_detail"),
-    path("destinatario/novo/", views.DestinatarioCreateView.as_view(), name="destinatario_create"),
-    path("destinatario/<int:pk>/editar/", views.DestinatarioUpdateView.as_view(), name="destinatario_update"),
-    path("destinatario/<int:pk>/excluir/", views.DestinatarioDeleteView.as_view(), name="destinatario_delete"),
+    # Cadastro / login / conta (Remetente + Destinatário)
+    path("cadastro/", views.CadastroView.as_view(), name="cadastro"),
+    path("entrar/", views.EntrarView.as_view(), name="login"),
+    path("sair/", LogoutView.as_view(), name="logout"),
+    path("conta/", views.ContaView.as_view(), name="conta"),
+    path("conta/editar/", views.ContaUpdateView.as_view(), name="conta_update"),
+    path("conta/senha/", views.SenhaView.as_view(), name="conta_senha"),
+    path("conta/excluir/", views.ContaDeleteView.as_view(), name="conta_delete"),
 
     # Amor
     path("amor/", views.AmorListView.as_view(), name="amor_list"),

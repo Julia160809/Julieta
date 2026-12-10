@@ -129,3 +129,11 @@ MAILERS = {
 }
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'index'
+LOGOUT_REDIRECT_URL = 'index'
+CSRF_TRUSTED_ORIGINS = [
+    "https://localhost:8000",
+    "https://scaling-potato-wrpqpj579g4x35r6r-8000.app.github.dev",
+]

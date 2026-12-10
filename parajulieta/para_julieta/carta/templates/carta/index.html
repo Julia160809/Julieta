@@ -1,0 +1,34 @@
+{% extends "carta/base.html" %}
+{% block content %}
+<div class="text-center mb-4">
+    <div class="coracoes">💗 ✉️ 💗</div>
+    <h1 class="titulo display-3">Para Julieta</h1>
+    {% if user.is_authenticated and resumo %}
+        <p class="lead">Olá, <strong>{{ user.remetente.nome }}</strong>! Escolha um tipo de carta para escrever ou ler 💌</p>
+    {% elif user.is_authenticated %}
+        <p class="lead">Você entrou como <strong>{{ user.username }}</strong>, mas esta conta não tem perfil de cartas.</p>
+    {% else %}
+        <p class="lead">Escreva e receba cartas cheias de carinho. Crie sua conta e comece! 💗</p>
+        <a href="{% url 'cadastro' %}" class="btn btn-carta btn-lg">Criar minha conta</a>
+        <a href="{% url 'login' %}" class="btn btn-voltar btn-lg">Já tenho conta</a>
+    {% endif %}
+</div>
+
+{% if resumo %}
+<div class="row g-3">
+    {% for slug, nome, emoji, enviadas, recebidas in resumo %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card card-menu h-100">
+                <div class="card-body text-center">
+                    <div class="emoji">{{ emoji }}</div>
+                    <h5 class="card-title">{{ nome }}</h5>
+                    <p class="small mb-3">📤 {{ enviadas }} enviada{{ enviadas|pluralize }} · 📥 {{ recebidas }} recebida{{ recebidas|pluralize }}</p>
+                    <a href="{% url slug|add:'_create' %}" class="btn btn-carta btn-sm">Escrever</a>
+                    <a href="{% url slug|add:'_list' %}" class="btn btn-ver btn-sm">Ver</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

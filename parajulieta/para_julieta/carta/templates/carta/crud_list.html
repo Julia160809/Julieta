@@ -1,0 +1,40 @@
+{% extends "carta/base.html" %}
+{% block title %}{{ nome_plural }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="titulo mb-0">{{ emoji }} {{ nome_plural }}</h1>
+    <a href="{% url slug|add:'_create' %}" class="btn btn-carta">✍️ Escrever carta</a>
+</div>
+
+{% if linhas %}
+    <div class="table-responsive tabela-fofa">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">De</th>
+                    <th scope="col">Para</th>
+                    <th scope="col">Mensagem</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for obj, valores, eh_meu in linhas %}
+                    <tr>
+                        {% for valor in valores %}<td>{{ valor }}</td>{% endfor %}
+                        <td class="text-nowrap">
+                            <a href="{% url slug|add:'_detail' pk=obj.pk %}" class="btn btn-ver btn-sm">👁 Ler</a>
+                            {% if eh_meu %}
+                                <a href="{% url slug|add:'_update' pk=obj.pk %}" class="btn btn-editar btn-sm">✏️ Editar</a>
+                                <a href="{% url slug|add:'_delete' pk=obj.pk %}" class="btn btn-excluir btn-sm">🗑 Excluir</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-vazio text-center">🌷 Nenhuma carta por aqui ainda... que tal escrever a primeira?</div>
+{% endif %}
+{% endblock %}

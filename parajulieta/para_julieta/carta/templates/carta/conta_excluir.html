@@ -1,0 +1,14 @@
+{% extends "carta/base.html" %}
+{% block title %}Excluir conta{% endblock %}
+{% block content %}
+<h1 class="titulo">Excluir minha conta</h1>
+<form method="POST" class="card card-body card-fofo">
+    {% csrf_token %}
+    <p>Tem certeza, <strong>{{ remetente.nome }}</strong>? 🥺</p>
+    <p class="text-danger">Sua conta e <strong>todas as cartas enviadas e recebidas por você</strong> serão apagadas para sempre.</p>
+    <div>
+        <button type="submit" class="btn btn-excluir">Sim, excluir minha conta</button>
+        <a href="{% url 'conta' %}" class="btn btn-voltar">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

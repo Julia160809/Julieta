@@ -68,3 +68,17 @@ dt { color: var(--rosa-escuro); }
 .alert-success { background: #e2f7e8; color: #2d6a4a; }
 .alert-vazio { background: var(--rosa-claro); color: var(--rosa-escuro); font-weight: 600; }
 .rodape { color: var(--rosa-escuro); font-family: "Dancing Script", cursive; font-size: 1.3rem; }
+
+/* botão sair e papel de carta */
+.btn-sair { background: #fff; color: var(--rosa-escuro); }
+.btn-sair:hover { color: var(--rosa-escuro); }
+.papel {
+    background: #fffdf6; border: 2px solid #f1e3c8; border-radius: 18px; padding: 2rem 2.2rem;
+    box-shadow: 0 8px 24px rgba(214,87,138,.15); max-width: 720px;
+    background-image: repeating-linear-gradient(transparent 0 31px, #f4e8d2 31px 32px);
+}
+.papel-para { font-family: "Dancing Script", cursive; font-size: 1.7rem; color: var(--rosa-escuro); }
+.papel-texto { font-size: 1.1rem; line-height: 32px; margin: 1rem 0; }
+.papel-texto p { margin: 0; line-height: 32px; }
+.papel-de { text-align: right; font-family: "Dancing Script", cursive; font-size: 1.5rem; color: var(--rosa-escuro); }
+a { color: var(--rosa-escuro); }

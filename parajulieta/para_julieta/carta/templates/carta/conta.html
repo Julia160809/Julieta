@@ -1,0 +1,18 @@
+{% extends "carta/base.html" %}
+{% block title %}Minha conta{% endblock %}
+{% block content %}
+<h1 class="titulo">Minha conta 👤</h1>
+<div class="card card-fofo mb-3">
+    <div class="card-body">
+        <p class="small text-muted mb-3">Você é, ao mesmo tempo, <strong>Remetente</strong> (quem envia cartas) e <strong>Destinatário</strong> (quem recebe).</p>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Usuário</dt><dd class="col-sm-9">{{ user.username }}</dd>
+            <dt class="col-sm-3">Nome</dt><dd class="col-sm-9">{{ remetente.nome }}</dd>
+            <dt class="col-sm-3">Idade</dt><dd class="col-sm-9">{{ remetente.idade }} anos</dd>
+        </dl>
+    </div>
+</div>
+<a href="{% url 'conta_update' %}" class="btn btn-editar">✏️ Editar dados</a>
+<a href="{% url 'conta_senha' %}" class="btn btn-ver">🔑 Trocar senha</a>
+<a href="{% url 'conta_delete' %}" class="btn btn-excluir">🗑 Excluir minha conta</a>
+{% endblock %}
