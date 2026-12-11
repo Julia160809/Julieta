@@ -6,7 +6,7 @@ from . import views
 urlpatterns = [
     path("", views.IndexView.as_view(), name="index"),
 
-    # Cadastro / login / conta (Remetente + Destinatário)
+    # Cadastro / login / conta 
     path("cadastro/", views.CadastroView.as_view(), name="cadastro"),
     path("entrar/", views.EntrarView.as_view(), name="login"),
     path("sair/", LogoutView.as_view(), name="logout"),

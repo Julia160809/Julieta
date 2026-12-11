@@ -17,7 +17,7 @@ from .models import (Agradecimento, Amor, Aniversario, BoasVindas, Condolencias,
                      Convite, Desculpa, Despedida, Destinatario, Remetente)
 
 
-# ====================== Início, cadastro e login ======================
+#cadastro e login 
 
 class IndexView(TemplateView):
     template_name = "carta/index.html"
@@ -78,7 +78,7 @@ class PerfilMixin(LoginRequiredMixin):
         return super().dispatch(request, *args, **kwargs)
 
 
-# ====================== Minha conta (Remetente + Destinatário) ======================
+# conta 
 
 class ContaView(PerfilMixin, TemplateView):
     """READ da própria conta."""
@@ -132,7 +132,7 @@ class ContaDeleteView(PerfilMixin, TemplateView):
         return redirect("index")
 
 
-# ====================== Cartas (as 8 entidades) ======================
+#Cartas
 
 class CartaMixin:
     """Contexto comum às telas de carta: o 'slug' é usado para montar as URLs nos templates."""
@@ -227,7 +227,7 @@ class BaseDeleteView(PerfilMixin, CartaMixin, SuccessMessageMixin, DeleteView):
         return self.minhas()
 
 
-# ---------- Amor ----------
+#Amor
 class AmorListView(BaseListView):
     model = Amor
 
@@ -248,7 +248,7 @@ class AmorDeleteView(BaseDeleteView):
     model = Amor
 
 
-# ---------- Aniversario ----------
+# Aniversario
 class AniversarioListView(BaseListView):
     model = Aniversario
 
@@ -269,7 +269,7 @@ class AniversarioDeleteView(BaseDeleteView):
     model = Aniversario
 
 
-# ---------- Convite ----------
+# Convite
 class ConviteListView(BaseListView):
     model = Convite
 
@@ -290,7 +290,7 @@ class ConviteDeleteView(BaseDeleteView):
     model = Convite
 
 
-# ---------- Agradecimento ----------
+#Agradecimento
 class AgradecimentoListView(BaseListView):
     model = Agradecimento
 
@@ -311,7 +311,7 @@ class AgradecimentoDeleteView(BaseDeleteView):
     model = Agradecimento
 
 
-# ---------- Desculpa ----------
+# Desculpa
 class DesculpaListView(BaseListView):
     model = Desculpa
 
@@ -332,7 +332,7 @@ class DesculpaDeleteView(BaseDeleteView):
     model = Desculpa
 
 
-# ---------- BoasVindas ----------
+# BoasVindas
 class BoasVindasListView(BaseListView):
     model = BoasVindas
 
@@ -353,7 +353,7 @@ class BoasVindasDeleteView(BaseDeleteView):
     model = BoasVindas
 
 
-# ---------- Condolencias ----------
+# Condolencias 
 class CondolenciasListView(BaseListView):
     model = Condolencias
 
@@ -374,7 +374,7 @@ class CondolenciasDeleteView(BaseDeleteView):
     model = Condolencias
 
 
-# ---------- Despedida ----------
+#Despedida
 class DespedidaListView(BaseListView):
     model = Despedida
 
