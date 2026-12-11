@@ -122,3 +122,4 @@ CSRF_TRUSTED_ORIGINS = [
     "https://localhost:8000",
     "https://scaling-potato-wrpqpj579g4x35r6r-8000.app.github.dev",
 ]
+CSRF_FAILURE_VIEW = 'carta.views.csrf_falhou'

@@ -5,6 +5,7 @@ from django.contrib.auth.views import LoginView, PasswordChangeView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q
 from django.forms import modelform_factory
+from django.http import HttpResponseRedirect
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.text import Truncator
@@ -17,7 +18,6 @@ from .models import (Agradecimento, Amor, Aniversario, BoasVindas, Condolencias,
                      Convite, Desculpa, Despedida, Destinatario, Remetente)
 
 
-#cadastro e login 
 
 class IndexView(TemplateView):
     template_name = "carta/index.html"
@@ -78,7 +78,7 @@ class PerfilMixin(LoginRequiredMixin):
         return super().dispatch(request, *args, **kwargs)
 
 
-# conta 
+# CONTA
 
 class ContaView(PerfilMixin, TemplateView):
     """READ da própria conta."""
@@ -132,7 +132,7 @@ class ContaDeleteView(PerfilMixin, TemplateView):
         return redirect("index")
 
 
-#Cartas
+
 
 class CartaMixin:
     """Contexto comum às telas de carta: o 'slug' é usado para montar as URLs nos templates."""
@@ -198,10 +198,13 @@ class BaseCreateView(PerfilMixin, CartaMixin, SuccessMessageMixin, CreateView):
         return modelform_factory(self.model, form=CartaForm, fields=["texto_mensagem"])
 
     def form_valid(self, form):
-        form.instance.remetente = self.remetente
-        form.instance.destinatario = form.destinatario
+        carta = form.save(commit=False)
+        # usa os métodos do UML: Remetente.escrever_carta() / enviar_carta()
+        carta = self.remetente.escrever_carta(self.model, form.destinatario, carta.texto_mensagem)
+        self.remetente.enviar_carta(carta)
+        self.object = carta
         messages.success(self.request, f"Carta enviada para {form.destinatario.nome} 💌")
-        return super().form_valid(form)
+        return HttpResponseRedirect(self.get_success_url())
 
 
 class BaseUpdateView(PerfilMixin, CartaMixin, SuccessMessageMixin, UpdateView):
@@ -227,7 +230,7 @@ class BaseDeleteView(PerfilMixin, CartaMixin, SuccessMessageMixin, DeleteView):
         return self.minhas()
 
 
-#Amor
+#  Amor
 class AmorListView(BaseListView):
     model = Amor
 
@@ -248,7 +251,7 @@ class AmorDeleteView(BaseDeleteView):
     model = Amor
 
 
-# Aniversario
+#Aniversario 
 class AniversarioListView(BaseListView):
     model = Aniversario
 
@@ -269,7 +272,7 @@ class AniversarioDeleteView(BaseDeleteView):
     model = Aniversario
 
 
-# Convite
+#  Convite
 class ConviteListView(BaseListView):
     model = Convite
 
@@ -290,7 +293,7 @@ class ConviteDeleteView(BaseDeleteView):
     model = Convite
 
 
-#Agradecimento
+# Agradecimento 
 class AgradecimentoListView(BaseListView):
     model = Agradecimento
 
@@ -311,7 +314,7 @@ class AgradecimentoDeleteView(BaseDeleteView):
     model = Agradecimento
 
 
-# Desculpa
+# Desculpa 
 class DesculpaListView(BaseListView):
     model = Desculpa
 
@@ -353,7 +356,7 @@ class BoasVindasDeleteView(BaseDeleteView):
     model = BoasVindas
 
 
-# Condolencias 
+#Condolencias
 class CondolenciasListView(BaseListView):
     model = Condolencias
 
@@ -374,7 +377,7 @@ class CondolenciasDeleteView(BaseDeleteView):
     model = Condolencias
 
 
-#Despedida
+# Despedida 
 class DespedidaListView(BaseListView):
     model = Despedida
 
@@ -393,3 +396,11 @@ class DespedidaUpdateView(BaseUpdateView):
 
 class DespedidaDeleteView(BaseDeleteView):
     model = Despedida
+
+
+
+def csrf_falhou(request, reason=""):
+    """Em vez da tela feia de 403, volta para o início com um aviso simpático."""
+    messages.error(request, "Sua página ficou desatualizada (você entrou em outra aba ou voltou no navegador). "
+                            "Tente de novo ou faça login novamente.")
+    return redirect("index")

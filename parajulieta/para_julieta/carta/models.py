@@ -19,6 +19,19 @@ class Remetente(models.Model):
         return self.nome
 
 
+    def escrever_carta(self, modelo, destinatario, texto):
+        """Monta uma carta do tipo `modelo` (Amor, Convite...) sem salvar ainda."""
+        carta = modelo()
+        carta.escrever(self, destinatario, texto)
+        return carta
+
+    def enviar_carta(self, carta):
+        """Envia (salva) uma carta escrita por este remetente."""
+        if carta.remetente_id != self.pk:
+            raise ValueError("Só o remetente da carta pode enviá-la.")
+        return carta.enviar()
+
+
 class Destinatario(models.Model):
     """Quem recebe cartas. Cada usuário cadastrado também é um Destinatário.
     O nome é único para que dê para enviar uma carta digitando só o nome."""
@@ -36,6 +49,20 @@ class Destinatario(models.Model):
         return self.nome
 
 
+    def recebe_carta(self, carta):
+        """Devolve a carta se ela foi endereçada a este destinatário (senão, None)."""
+        return carta if carta.destinatario_id == self.pk else None
+
+    def enviar_resposta(self, carta, texto):
+        """Responde uma carta recebida: cria uma carta do mesmo tipo de volta ao remetente."""
+        if self.recebe_carta(carta) is None:
+            raise ValueError("Só quem recebeu a carta pode respondê-la.")
+        quem_responde = self.user.remetente                 # este usuário como Remetente
+        quem_recebe = carta.remetente.user.destinatario     # o remetente original como Destinatário
+        resposta = quem_responde.escrever_carta(type(carta), quem_recebe, texto)
+        return quem_responde.enviar_carta(resposta)
+
+
 class CartaBase(models.Model):
     """Campos comuns às 8 cartas do diagrama de classes."""
     remetente = models.ForeignKey(Remetente, on_delete=models.CASCADE)
@@ -47,6 +74,19 @@ class CartaBase(models.Model):
 
     def __str__(self):
         return f"{self._meta.verbose_name} de {self.remetente} para {self.destinatario}"
+
+
+    def escrever(self, remetente, destinatario, texto):
+        """Preenche a carta (ainda sem salvar no banco)."""
+        self.remetente = remetente
+        self.destinatario = destinatario
+        self.texto_mensagem = texto
+        return self
+
+    def enviar(self):
+        """Envia a carta, ou seja, salva no banco."""
+        self.save()
+        return self
 
 
 class Despedida(CartaBase):
